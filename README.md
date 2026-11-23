@@ -20,19 +20,35 @@ Tested on iBook G4 (PowerBook6,5), Mac OS X 10.4.11, Aquafox 45.43.1. Uses Mozil
 
 ## インストール方法 / Installation
 
-1. `aquafox-ja-langpack.xpi` をダウンロードします。
-2. Aquafox を起動し、メニューから `ツール > アドオン`（英語UIの場合 `Tools > Add-ons`）を開きます。
-3. 歯車アイコンから「ファイルからアドオンをインストール」を選び、ダウンロードした `.xpi` を選択します。
-4. インストール後、アドレスバーに `about:config` と入力して開きます（警告が出たら「危険性を承知の上で使用する」を選択）。
-5. `general.useragent.locale` を検索し、値を `ja` に書き換えます（初期値は `en-US`）。
-6. Aquafox を再起動すると、UI が日本語化されます。
+### dmg 版（おすすめ）/ dmg (recommended)
 
-1. Download `aquafox-ja-langpack.xpi`.
-2. Open `Tools > Add-ons` in Aquafox.
-3. Use the gear icon → "Install Add-on From File" and select the downloaded `.xpi`.
-4. Go to `about:config`, accept the warning if prompted.
-5. Search for `general.useragent.locale` and set its value to `ja` (default is `en-US`).
-6. Restart Aquafox. The UI will now be in Japanese.
+1. 配布ページから dmg をダウンロードしてマウントします。
+2. Aquafox を完全に終了します。
+3. `Install.command` をダブルクリックします。ターミナルが開き、言語パックの配置と `general.useragent.locale` の設定を自動で行います。
+4. Aquafox を起動すると日本語で表示されます。
+
+詳しい手順と手動インストール方法は dmg 内の `README.rtf`（Tiger のテキストエディットで読めます）を参照してください。
+
+1. Download and mount the dmg.
+2. Quit Aquafox completely.
+3. Double-click `Install.command`. It copies the language pack into your profile and sets `general.useragent.locale` to `ja`.
+4. Launch Aquafox. The UI will now be in Japanese.
+
+See `README.rtf` inside the dmg for details and manual installation.
+
+### ビルド / Building the dmg
+
+```sh
+tools/build_dmg.sh 1.1   # → dist/Aquafox-ja-1.1.dmg
+```
+
+dmg は Tiger でマウントできるよう HFS+ / Apple パーティションマップ / UDZO で作成します。README は [`installer/README.txt`](./installer/README.txt) から ASCII のみの RTF に変換して同梱します（Tiger のテキストエディットは BOM なし UTF-8 を正しく判定できないため）。Tiger のターミナルは日本語を含むパスをうまく渡せないため、ボリューム名とインストーラ名は英数字のみにしています。
+
+### ブックマークメニューの一部が英語のままになる件 / Bookmarks menu items stay in English
+
+「Recently Bookmarked」「Recent Tags」「Most Visited」は、プロファイルの初回起動時の言語で places.sqlite に作られ、固定されます。インストーラは `browser.places.smartBookmarksVersion` を削除して、次回起動時に日本語で作り直させます。
+
+These smart bookmarks are created in the profile's first-run language and stored in places.sqlite. The installer clears `browser.places.smartBookmarksVersion` so they are recreated in Japanese on next launch.
 
 ## 何をしたか / What this is
 
